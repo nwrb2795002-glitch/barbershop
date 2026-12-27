@@ -1,0 +1,21 @@
+{
+  "name": "صالون المعلّم",
+  "short_name": "صالون المعلّم",
+  "description": "منظومة حجز وإدارة صالون الحلاقة — الحجز والطابور والكاشير",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0f12",
+  "theme_color": "#1f4d3a",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

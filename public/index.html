@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صالون المعلّم</title>
+  <meta name="description" content="منظومة حجز وإدارة صالون الحلاقة">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('salon-theme'); } catch (e) {}
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <template id="page-home" data-title="الرئيسية | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/" aria-current="page">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <div class="live" id="live"><i aria-hidden="true"></i><p id="open-now"></p></div>
+        <section class="sheet hero">
+          <h1 id="salon-name">صالون المعلّم</h1>
+          <p class="sub" id="about"></p>
+          <p class="big" id="next-time"></p>
+          <p class="under" id="next-note"></p>
+          <a class="btn" id="book" href="/?page=booking">احجز</a>
+        </section>
+        <div id="home-loyalty"></div>
+        <section class="sheet" aria-labelledby="services-title">
+          <h2 id="services-title">الأسعار</h2>
+          <ul class="group price-list" id="services"></ul>
+        </section>
+        <section class="sheet" id="barbers-showcase" hidden></section>
+        <section class="sheet" id="reviews-showcase" hidden></section>
+        <section class="sheet">
+          <h2>مواعيد العمل</h2>
+          <table class="hours"><tbody id="hours"></tbody></table>
+          <div id="upcoming-off"></div>
+        </section>
+        <section class="sheet">
+          <h2>العنوان والتواصل</h2>
+          <address id="address"></address>
+          <p id="salon-phone" class="hint" style="text-align:start"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-booking" data-title="احجز ميعاد | صالون المعلّم" data-class="in-flow">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking" aria-current="page">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap booking">
+        <h1>احجز ميعادك</h1>
+        <ol class="steps" id="progress" aria-label="خطوات الحجز"></ol>
+        <p class="step-label" id="step-label"></p>
+        <form id="form" novalidate>
+          <div class="sheet"><div class="grabber" aria-hidden="true"></div><div id="step"></div></div>
+          <p class="error" id="error" role="alert"></p>
+          <div class="actions">
+            <button type="submit" class="btn" id="next">التالي</button>
+            <button type="button" class="btn btn-outline" id="back">رجوع</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-confirmation" data-title="تأكيد الحجز | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap" id="content"></div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-my-bookings" data-title="حجوزاتي | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings" aria-current="page">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <h1>حجوزاتي</h1>
+        <p>اكتب رقم الحجز والموبايل اللي حجزت بيه.</p>
+        <div class="quick-list" id="recent-bookings"></div>
+        <form id="search" class="sheet" novalidate>
+          <div class="field">
+            <label for="code">رقم الحجز</label>
+            <input type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="phone">رقم الموبايل</label>
+            <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" dir="ltr">
+          </div>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="btn" style="width:100%">دوّر على حجزي</button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+        <dialog id="confirm-cancel" aria-labelledby="cancel-title">
+          <h2 id="cancel-title">تلغي الحجز؟</h2>
+          <p>الميعاد هيتفتح لحد تاني ومش هتقدر ترجعه.</p>
+          <form method="dialog" class="actions">
+            <button class="btn btn-outline" value="keep" autofocus>سيب الحجز</button>
+            <button class="btn btn-danger" value="cancel">إلغاء الحجز</button>
+          </form>
+        </dialog>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-request" data-title="طلب خاص | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <h1>اطلب حلقتك بسعرك</h1>
+        <form class="sheet" id="request-form" novalidate>
+          <div class="field"><label>الحلاق<select name="barber"></select></label></div>
+          <div class="field"><label>نوع الخدمة<select name="service"></select></label></div>
+          <div class="field"><label>اليوم<input type="date" name="date"></label></div>
+          <div class="field"><label>الساعة<select name="start"></select></label></div>
+          <div class="field"><label>تفاصيل الحلقة<textarea name="details" rows="4" maxlength="500"></textarea></label></div>
+          <div class="field"><label>صورة للحلقة (اختياري)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label></div>
+          <div class="field"><label>السعر اللي هتدفعه<input type="number" name="price" min="1"></label></div>
+          <div class="field"><label>الاسم<input type="text" name="name" maxlength="60" autocomplete="name"></label></div>
+          <div class="field"><label>الموبايل<input type="tel" name="phone" dir="ltr" autocomplete="tel"></label></div>
+          <p class="error" id="request-error" role="alert"></p>
+          <button type="submit" class="btn" style="width:100%">أكمل الطلب</button>
+        </form>
+        <p class="saved" id="request-saved" role="status"></p>
+        <h2 class="section">متابعة طلب خاص</h2>
+        <form class="editor" id="request-lookup-form" novalidate>
+          <div class="field"><label for="req-lookup-code">كود الطلب</label><input type="text" id="req-lookup-code" inputmode="numeric" maxlength="6" dir="ltr"></div>
+          <div class="field"><label for="req-lookup-phone">الموبايل</label><input type="tel" id="req-lookup-phone" inputmode="numeric" dir="ltr"></div>
+          <button type="submit" class="btn btn-outline btn-small">تحديث</button>
+          <p class="error" id="req-lookup-error" role="alert"></p>
+        </form>
+        <div id="my-requests"></div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-barber" data-title="لوحة الحلاق | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الحلاق">
+            <a href="/?page=barber" aria-current="page">جدولي</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/">الرئيسية</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap-wide">
+        <h1>لوحة الحلاق</h1>
+        <section id="barber-auth"></section>
+        <section id="barber-app" hidden>
+          <div class="user-bar" id="barber-user-bar"></div>
+          <div class="field" id="barber-switcher" hidden>
+            <label for="barber-select">عرض جدول الحلاق</label>
+            <select id="barber-select"></select>
+          </div>
+          <div class="tabs" role="tablist" aria-label="أقسام الحلاق" style="grid-template-columns: repeat(4, 1fr)">
+            <button type="button" role="tab" id="btab-schedule" aria-controls="bpanel-schedule" aria-selected="true" tabindex="0">مواعيدي</button>
+            <button type="button" role="tab" id="btab-requests" aria-controls="bpanel-requests" aria-selected="false" tabindex="-1">الطلبات الخاصة</button>
+            <button type="button" role="tab" id="btab-gallery" aria-controls="bpanel-gallery" aria-selected="false" tabindex="-1">معرض أعمالي</button>
+            <button type="button" role="tab" id="btab-account" aria-controls="bpanel-account" aria-selected="false" tabindex="-1">حسابي</button>
+          </div>
+          <section role="tabpanel" id="bpanel-schedule" aria-labelledby="btab-schedule">
+            <div class="focus-grid" id="barber-focus-cards"></div>
+            <div class="stats-grid" id="barber-stats"></div>
+            <div class="toolbar">
+              <div class="field"><label for="barber-date">اليوم</label><input type="date" id="barber-date"></div>
+              <div class="day-nav" style="grid-column:auto; align-self:end">
+                <button type="button" class="btn btn-outline btn-small" id="barber-prev">السابق</button>
+                <button type="button" class="btn btn-outline btn-small" id="barber-today">النهارده</button>
+                <button type="button" class="btn btn-outline btn-small" id="barber-next">التالي</button>
+              </div>
+            </div>
+            <p class="error" id="barber-status-error" role="alert"></p>
+            <ul class="rows" id="barber-appointments"></ul>
+          </section>
+          <section role="tabpanel" id="bpanel-requests" aria-labelledby="btab-requests" hidden>
+            <div id="inbox" aria-live="polite"></div>
+          </section>
+          <section role="tabpanel" id="bpanel-gallery" aria-labelledby="btab-gallery" hidden>
+            <div id="barber-gallery-box"></div>
+          </section>
+          <section role="tabpanel" id="bpanel-account" aria-labelledby="btab-account" hidden>
+            <div id="barber-password-box"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-admin" data-title="لوحة صاحب الصالون | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الإدارة">
+            <a href="/?page=admin" aria-current="page">المدير</a>
+            <a href="/?page=cashier">الكاشير</a>
+            <a href="/?page=barber">الحلاق</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/">الرئيسية</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap-wide">
+        <h1>لوحة صاحب الصالون</h1>
+        <section id="admin-auth"></section>
+        <section id="admin-app" hidden>
+          <div class="user-bar" id="admin-user-bar"></div>
+          <div class="stats-grid" id="admin-overview"></div>
+          <div class="tabs" role="tablist" aria-label="أقسام اللوحة">
+            <button type="button" role="tab" id="tab-bookings" aria-controls="panel-bookings" aria-selected="true" tabindex="0">الحجوزات</button>
+            <button type="button" role="tab" id="tab-cashier" aria-controls="panel-cashier" aria-selected="false" tabindex="-1">الكاشير</button>
+            <button type="button" role="tab" id="tab-requests" aria-controls="panel-requests" aria-selected="false" tabindex="-1">الطلبات</button>
+            <button type="button" role="tab" id="tab-customers" aria-controls="panel-customers" aria-selected="false" tabindex="-1">العملاء</button>
+            <button type="button" role="tab" id="tab-reports" aria-controls="panel-reports" aria-selected="false" tabindex="-1">التقارير</button>
+            <button type="button" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1">الخدمات</button>
+            <button type="button" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" tabindex="-1">المخزن</button>
+            <button type="button" role="tab" id="tab-expenses" aria-controls="panel-expenses" aria-selected="false" tabindex="-1">المصروفات</button>
+            <button type="button" role="tab" id="tab-payroll" aria-controls="panel-payroll" aria-selected="false" tabindex="-1">الحسابات</button>
+            <button type="button" role="tab" id="tab-off" aria-controls="panel-off" aria-selected="false" tabindex="-1">الإجازات</button>
+            <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">الإدارة</button>
+          </div>
+
+          <section role="tabpanel" id="panel-bookings" aria-labelledby="tab-bookings">
+            <div class="toolbar">
+              <div class="field"><label for="date">اليوم</label><input type="date" id="date"></div>
+              <div class="field"><label for="barber">الحلاق</label><select id="barber"></select></div>
+              <div class="day-nav">
+                <button type="button" class="btn btn-outline" id="prev">السابق</button>
+                <button type="button" class="btn btn-outline" id="today">النهارده</button>
+                <button type="button" class="btn btn-outline" id="next-day">التالي</button>
+              </div>
+            </div>
+            <div class="money-hero" aria-live="polite">
+              <h2 id="day-title"></h2>
+              <p class="big" id="expected"></p>
+              <div class="summary" id="summary"></div>
+            </div>
+            <details class="sheet" id="walkin-details" style="margin-bottom: var(--space-3)">
+              <summary style="cursor:pointer; font-weight:700">+ إضافة حجز يدوي أو حضور مباشر</summary>
+              <div id="walkin-form-box" style="margin-top: var(--space-3)"></div>
+            </details>
+            <p class="error" id="status-error" role="alert"></p>
+            <ul class="rows" id="bookings"></ul>
+          </section>
+
+          <section role="tabpanel" id="panel-cashier" aria-labelledby="tab-cashier" hidden></section>
+          <section role="tabpanel" id="panel-requests" aria-labelledby="tab-requests" hidden></section>
+          <section role="tabpanel" id="panel-customers" aria-labelledby="tab-customers" hidden></section>
+          <section role="tabpanel" id="panel-reports" aria-labelledby="tab-reports" hidden></section>
+
+          <section role="tabpanel" id="panel-services" aria-labelledby="tab-services" hidden>
+            <p class="hint">تعديل السعر أو المدة بيأثر على الحجوزات الجديدة بس.</p>
+            <p class="saved" role="status" id="services-saved"></p>
+            <div id="services-list"></div>
+          </section>
+
+          <section role="tabpanel" id="panel-stock" aria-labelledby="tab-stock" hidden></section>
+          <section role="tabpanel" id="panel-expenses" aria-labelledby="tab-expenses" hidden></section>
+          <section role="tabpanel" id="panel-payroll" aria-labelledby="tab-payroll" hidden></section>
+
+          <section role="tabpanel" id="panel-off" aria-labelledby="tab-off" hidden>
+            <form class="editor" id="off-form" novalidate>
+              <div class="field"><label for="off-date">يوم الإجازة</label><input type="date" id="off-date"></div>
+              <div class="field"><label for="off-barber">مين</label><select id="off-barber"></select></div>
+              <div class="field grow"><label for="off-reason">السبب (اختياري)</label><input type="text" id="off-reason" maxlength="60"></div>
+              <button type="submit" class="btn">ضيف إجازة</button>
+              <p class="error" id="off-error" role="alert"></p>
+            </form>
+            <p class="saved" role="status" id="off-saved"></p>
+            <ul class="rows" id="off-list"></ul>
+          </section>
+
+          <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+            <p class="saved" role="status" id="team-saved"></p>
+            <h2>إعدادات الصالون</h2>
+            <div id="salon-settings-box"></div>
+            <h2 class="section">الحلاقين</h2>
+            <div id="barbers-list"></div>
+            <h2 class="section">مواعيد العمل</h2>
+            <form id="hours-form" novalidate>
+              <div id="hours-list"></div>
+              <p class="error" id="hours-error" role="alert"></p>
+              <button type="submit" class="btn">احفظ المواعيد</button>
+            </form>
+            <h2 class="section">حسابات الدخول والصلاحيات</h2>
+            <div id="users-list"></div>
+            <h2 class="section">مراجعة معرض صور الحلاقين والتقييمات</h2>
+            <div id="photos-review-list"></div>
+            <div id="reviews-moderation-list"></div>
+            <h2 class="section">النسخ الاحتياطي والاسترجاع</h2>
+            <div id="backup-box"></div>
+            <h2 class="section">تغيير كلمة المرور لحسابك</h2>
+            <div id="admin-password-box"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-setup" data-title="إعداد الصالون لأول مرة | صالون المعلّم" data-class="in-flow">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <span class="brand">إعداد الصالون</span>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap-wide">
+        <h1>معالج إعداد الصالون لأول مرة</h1>
+        <p class="hint" style="text-align:start; margin-bottom:var(--space-4)">أدخل بيانات المحل وحساب المدير والخدمات والمواعيد لبدء التشغيل بأمان.</p>
+        <div id="setup-root"></div>
+      </div>
+    </main>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-queue" data-title="الطابور المباشر | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue" aria-current="page">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap-wide" id="queue-root"></div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-account" data-title="حسابي | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الرئيسي">
+            <a href="/">الرئيسية</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=my-bookings">حجوزاتي</a>
+            <a href="/?page=account" aria-current="page">حسابي</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap" id="account-root"></div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <template id="page-cashier" data-title="الكاشير والاستقبال | صالون المعلّم">
+    <a class="skip" href="#main">روح للمحتوى</a>
+    <header>
+      <div class="topbar">
+        <div class="wrap-wide">
+          <a class="brand" href="/">صالون المعلّم</a>
+          <nav class="nav" aria-label="الكاشير">
+            <a href="/?page=cashier" aria-current="page">الكاشير</a>
+            <a href="/?page=queue">الطابور</a>
+            <a href="/?page=booking">احجز</a>
+            <a href="/">الرئيسية</a>
+          </nav>
+          <button type="button" class="theme-toggle" aria-label="تغيير الوضع الفاتح والغامق"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap-wide">
+        <h1>شاشة الكاشير والاستقبال</h1>
+        <section id="cashier-auth"></section>
+        <section id="cashier-app" hidden></section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap-wide">
+        <span class="footer-brand">صالون المعلّم</span>
+        <a href="/?page=account">تسجيل الدخول</a>
+        <a href="/?page=barber">دخول الحلاق</a>
+      </div>
+    </footer>
+    <noscript><p class="wrap">الموقع محتاج JavaScript علشان يشتغل.</p></noscript>
+  </template>
+
+  <script src="/logic/time.js"></script>
+  <script src="/logic/validation.js"></script>
+  <script src="/logic/booking.js"></script>
+  <script src="/logic/queue.js"></script>
+  <script src="/logic/admin.js"></script>
+  <script src="/logic/shop.js"></script>
+  <script src="/logic/requests.js"></script>
+  <script src="/logic/retention.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pay.js"></script>
+  <script src="/js/pages/setup.js"></script>
+  <script src="/js/pages/home.js"></script>
+  <script src="/js/pages/booking.js"></script>
+  <script src="/js/pages/queue.js"></script>
+  <script src="/js/pages/confirmation.js"></script>
+  <script src="/js/pages/my-bookings.js"></script>
+  <script src="/js/pages/request.js"></script>
+  <script src="/js/pages/account.js"></script>
+  <script src="/js/pages/cashier.js"></script>
+  <script src="/js/pages/shop.js"></script>
+  <script src="/js/pages/barber.js"></script>
+  <script src="/js/pages/admin.js"></script>
+  <script src="/js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-arabic-500.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-arabic-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/alexandria-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212;
+}
+
+:root {
+  --bg: #050506;
+  --surface: #0f0f11;
+  --raised: #19191c;
+  --ink: #f2f2f3;
+  --muted: #8e8e96;
+  --line: #222226;
+  --primary: #f4f4f5;
+  --on-primary: #0a0a0b;
+  --blue: #5b86ee;
+  --blue-light: #7cc2f4;
+  --green: #3ddc6a;
+  --red: #ff6b63;
+  color-scheme: dark;
+
+  --font: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+  --radius: 18px;
+  --radius-lg: 30px;
+  --pill: 999px;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+}
+
+:root[data-theme='light'] {
+  --bg: #eeeef1;
+  --surface: #ffffff;
+  --raised: #f1f1f4;
+  --ink: #0c0c0e;
+  --muted: #5f5f68;
+  --line: #dedee3;
+  --primary: #0c0c0e;
+  --on-primary: #ffffff;
+  --blue: #3560d2;
+  --blue-light: #4a93dc;
+  --green: #0f7a35;
+  --red: #c02f28;
+  color-scheme: light;
+}
